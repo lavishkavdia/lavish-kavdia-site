@@ -491,3 +491,13 @@ html { scroll-behavior: auto !important; }
 .hero-collage .hc-a { object-position: 50% 22%; }
 .hero-collage .hc-b { object-position: 50% 30%; }
 @media (max-width: 760px) { .hero-collage { aspect-ratio: auto; min-height: 0; height: 22rem; max-width: none; margin: 0 10px 1.25rem; } .hero-collage .hc-main { object-position: 50% 28%; } }
+
+/* ===== v10: price display reads as information, not buttons ===== */
+.price-box { display: block; border-top: 1px solid var(--line); margin: 1.25rem 0 .75rem; }
+.price-box::before { content: "Price for the full programme"; display: block; padding: .8rem 0 .2rem; color: var(--muted); font-size: .8rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; }
+.price, .price.best { display: grid; grid-template-columns: 1fr auto; column-gap: 1rem; align-items: baseline; border: 0; border-bottom: 1px solid var(--line); background: none; padding: .8rem 0; }
+.price span { grid-column: 1; grid-row: 1; color: var(--bone); font-size: 1.05rem; font-weight: 700; }
+.price .was { grid-column: 2; grid-row: 1; justify-self: end; font-size: .95rem; }
+.price b { grid-column: 2; grid-row: 2; justify-self: end; font-size: 1.9rem; }
+.price small { grid-column: 1; grid-row: 2; align-self: center; }
+.price.best span::after { content: "Best value"; margin-left: .6rem; color: #0d0c0a; background: var(--gold); font-size: .68rem; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; padding: .15rem .45rem; vertical-align: .15em; }
