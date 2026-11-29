@@ -501,3 +501,19 @@ html { scroll-behavior: auto !important; }
 .price b { grid-column: 2; grid-row: 2; justify-self: end; font-size: 1.9rem; }
 .price small { grid-column: 1; grid-row: 2; align-self: center; }
 .price.best span::after { content: "Best value"; margin-left: .6rem; color: #0d0c0a; background: var(--gold); font-size: .68rem; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; padding: .15rem .45rem; vertical-align: .15em; }
+
+/* ===== v11: photo gallery ===== */
+.gallery-sec h2 { max-width: 24ch; }
+.gal { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 1.5rem; }
+.gal figure { margin: 0; overflow: hidden; background: var(--stage); aspect-ratio: 4 / 5; }
+.gal img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .5s ease; }
+.gal figure:hover img { transform: scale(1.03); }
+.gal .g-wide { grid-column: span 2; aspect-ratio: auto; }
+.gal .g-wide img { object-position: 30% 40%; }
+@media (max-width: 760px) {
+  .gal { grid-template-columns: 1fr 1fr; gap: 6px; }
+  .gal .g-wide { aspect-ratio: 3 / 2; }
+  .gal .g-last { grid-column: span 2; aspect-ratio: 4 / 3; }
+  .gal .g-last img { object-position: 50% 30%; }
+}
+@media (prefers-reduced-motion: reduce) { .gal img { transition: none; } }
