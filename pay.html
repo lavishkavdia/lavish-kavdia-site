@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pay by UPI | Lavish Kavdia</title>
+<meta name="description" content="Pay for your confirmed coaching plan by UPI.">
+<meta property="og:title" content="Pay by UPI | Lavish Kavdia">
+<meta property="og:description" content="Pay for your confirmed coaching plan by UPI.">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:url" content="https://lavishkavdiafitness.netlify.app/pay">
+<meta property="og:site_name" content="Lavish Kavdia">
+<meta property="og:locale" content="en_IN">
+<meta property="og:image" content="https://lavishkavdiafitness.netlify.app/assets/og-share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Lavish Kavdia, natural bodybuilding coach and WNBF India champion">
+<meta name="twitter:title" content="Pay by UPI | Lavish Kavdia">
+<meta name="twitter:description" content="Pay for your confirmed coaching plan by UPI.">
+<meta name="twitter:image" content="https://lavishkavdiafitness.netlify.app/assets/og-share.jpg">
+<link rel="canonical" href="https://lavishkavdiafitness.netlify.app/pay">
+<link rel="icon" href="assets/favicon.png" type="image/png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0d0c0a">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@800;900&family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body class="">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <a class="wordmark" href="index.html" aria-label="Lavish Kavdia, home">Lavish Kavdia</a>
+  <nav class="nav" id="nav" aria-label="Main"><a href="coaching.html">Coaching</a><a href="results.html">Results</a><a href="about.html">My Story</a><a href="calculator.html">Calculator</a><a href="content.html">Content</a><a href="faq.html">FAQ</a><a class="nav-apply" href="apply.html">Apply</a></nav>
+  <a class="btn btn-small head-apply" href="apply.html">Apply</a>
+  <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
+</header>
+<main id="main">
+
+<section class="page-head">
+  <div class="wrap">
+    <h1>Pay by UPI</h1>
+    <p class="lede">For clients whose plan I have confirmed. Not applied yet? <a class="link" href="apply.html">Start your application</a> first.</p>
+  </div>
+</section>
+<section class="section tight">
+  <div class="wrap pay-grid">
+    <ol class="pay-steps">
+      <li><b>Apply.</b> Answer the questions so I can see your goal, training and health.</li>
+      <li><b>I confirm.</b> I reply on Instagram or email with the plan I recommend and your client ID.</li>
+      <li><b>Pay.</b> Choose your plan below, scan the QR or tap the button, and pay in any UPI app.</li>
+      <li><b>Send proof.</b> DM me the payment screenshot with your client ID. Once I see it, I share my WhatsApp and we start.</li>
+    </ol>
+    <div class="pay-card" id="pay" data-ready="0">
+      <form id="pay-form" class="pay-form" onsubmit="return false">
+        <label>Plan
+          <select id="p-plan">
+            <option>Lifestyle</option><option>Physique</option><option>Competition</option>
+          </select>
+        </label>
+        <label>Length
+          <select id="p-term"><option value="3">3 months</option><option value="6">6 months</option></select>
+        </label>
+        <label>Client ID <span class="fine">(from your confirmation email)</span>
+          <input id="p-id" type="text" placeholder="LK-2611-0001" maxlength="20" autocomplete="off">
+        </label>
+      </form>
+      <p class="pay-amt">Amount <b id="p-amt"></b></p>
+      <div id="p-live" hidden>
+        <div class="qr" id="p-qr" role="img" aria-label="UPI QR code"></div>
+        <p class="pay-actions"><a class="btn btn-large" id="p-link" href="#">Pay with my UPI app</a></p>
+        <p class="fine">On a computer, scan the QR with any UPI app. On a phone, tap the button. UPI ID: <b id="p-upi"></b> <button type="button" class="copy" id="p-copy">Copy</button></p>
+      </div>
+      <p id="p-off" class="fine" hidden>Payment details appear here once your plan is confirmed. Message me on <a class="link" href="https://instagram.com/lavish_kavdia" rel="noopener">Instagram</a>.</p>
+    </div>
+  </div>
+</section>
+
+</main>
+<footer class="site-footer">
+  <div class="foot-brand">
+    <p class="foot-name">Lavish Kavdia</p>
+    <p class="foot-sub">Natural bodybuilding coaching. Based in Bengaluru.</p>
+  </div>
+  <nav class="foot-nav" aria-label="Footer"><a href="coaching.html">Coaching</a><a href="results.html">Results</a><a href="about.html">My Story</a><a href="calculator.html">Calculator</a><a href="content.html">Content</a><a href="faq.html">FAQ</a><a href="apply.html">Apply</a></nav>
+  <nav class="foot-social" aria-label="Social"><a href="https://instagram.com/lavish_kavdia" rel="noopener">Instagram</a><a href="https://youtube.com/channel/UCZeHxCwEPBUTKvXjQstSrYg" rel="noopener">YouTube</a></nav>
+  <p class="legal">&copy; <span id="year">2026</span> Lavish Kavdia Fitness &middot; <a href="privacy.html">Privacy</a></p>
+</footer>
+
+<script src="offer.js"></script>
+<script src="prices.js"></script>
+<script src="qrcode.js"></script>
+<script src="pay.js"></script>
+<script src="script.js"></script>
+</body>
+</html>

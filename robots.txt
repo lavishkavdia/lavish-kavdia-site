@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://lavishkavdiafitness.netlify.app/sitemap.xml

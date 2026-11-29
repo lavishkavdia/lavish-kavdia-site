@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Maintenance Calorie Calculator | Lavish Kavdia</title>
+<meta name="description" content="Free maintenance calorie calculator: find your daily calories, a fat-loss target, a muscle-gain target and protein range.">
+<meta property="og:title" content="Maintenance Calorie Calculator | Lavish Kavdia">
+<meta property="og:description" content="Free maintenance calorie calculator: find your daily calories, a fat-loss target, a muscle-gain target and protein range.">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:url" content="https://lavishkavdiafitness.netlify.app/calculator">
+<meta property="og:site_name" content="Lavish Kavdia">
+<meta property="og:locale" content="en_IN">
+<meta property="og:image" content="https://lavishkavdiafitness.netlify.app/assets/og-share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Lavish Kavdia, natural bodybuilding coach and WNBF India champion">
+<meta name="twitter:title" content="Maintenance Calorie Calculator | Lavish Kavdia">
+<meta name="twitter:description" content="Free maintenance calorie calculator: find your daily calories, a fat-loss target, a muscle-gain target and protein range.">
+<meta name="twitter:image" content="https://lavishkavdiafitness.netlify.app/assets/og-share.jpg">
+<link rel="canonical" href="https://lavishkavdiafitness.netlify.app/calculator">
+<link rel="icon" href="assets/favicon.png" type="image/png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<meta name="theme-color" content="#0d0c0a">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@800;900&family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="forms.css">
+</head>
+<body class="has-bar">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <a class="wordmark" href="index.html" aria-label="Lavish Kavdia, home">Lavish Kavdia</a>
+  <nav class="nav" id="nav" aria-label="Main"><a href="coaching.html">Coaching</a><a href="results.html">Results</a><a href="about.html">My Story</a><a href="calculator.html" aria-current="page">Calculator</a><a href="content.html">Content</a><a href="faq.html">FAQ</a><a class="nav-apply" href="apply.html">Apply</a></nav>
+  <a class="btn btn-small head-apply" href="apply.html">Apply</a>
+  <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
+</header>
+<main id="main">
+
+<section class="page-head">
+  <div class="ob-wrap">
+    <h1>Maintenance calorie calculator</h1>
+    <p class="lede">Find out how many calories you burn in a day, and what to eat to lose fat or build muscle. Free, takes ten seconds.</p>
+  </div>
+</section>
+<section class="section tight">
+  <div class="ob-wrap">
+    <form id="calc" class="calc" novalidate>
+      <fieldset class="q"><legend>Sex</legend><div class="opts">
+        <label class="chip"><input type="radio" name="sex" value="m" checked><span>Male</span></label>
+        <label class="chip"><input type="radio" name="sex" value="f"><span>Female</span></label></div></fieldset>
+      <fieldset class="q"><legend>Age</legend><div class="numrow"><input class="txt" id="c-age" type="number" inputmode="numeric" min="14" max="80" placeholder="27"><span class="unit">years</span></div></fieldset>
+      <fieldset class="q"><legend>Height</legend><div class="numrow"><input class="txt" id="c-h" type="number" inputmode="decimal" min="120" max="230" placeholder="175"><span class="unit">cm</span></div></fieldset>
+      <fieldset class="q"><legend>Weight</legend><div class="numrow"><input class="txt" id="c-w" type="number" inputmode="decimal" min="30" max="250" placeholder="75"><span class="unit">kg</span></div></fieldset>
+      <fieldset class="q"><legend>How active are you?</legend><div class="opts"><label class="chip"><input type="radio" name="act" value="1.2"><span>Desk job, little exercise</span></label><label class="chip"><input type="radio" name="act" value="1.375"><span>Train 1 to 3 days a week</span></label><label class="chip"><input type="radio" name="act" value="1.55" checked><span>Train 3 to 5 days a week</span></label><label class="chip"><input type="radio" name="act" value="1.725"><span>Train 6 to 7 days, or an active job</span></label><label class="chip"><input type="radio" name="act" value="1.9"><span>Hard training plus a physical job</span></label></div></fieldset>
+      <p class="err" id="c-err" role="alert" hidden></p>
+      <button class="btn btn-large" type="submit">Calculate</button>
+    </form>
+    <div class="calc-res" id="c-res" hidden aria-live="polite">
+      <div><p class="fine">Your maintenance calories</p><p class="big"><span id="r-m">0</span> <small>kcal / day</small></p></div>
+      <ul class="targets">
+        <li><span>Lose fat steadily (about 20% below)</span><b id="r-cut"></b></li>
+        <li><span>Build lean muscle (about 10% above)</span><b id="r-bulk"></b></li>
+        <li><span>Protein for muscle (1.6 to 2.2 g per kg)</span><b id="r-p"></b></li>
+        <li><span>Resting burn (BMR)</span><b id="r-bmr"></b></li>
+      </ul>
+      <p class="fine">This is an estimate using the Mifflin-St Jeor formula. Real needs vary, so track your weight for 2 to 3 weeks and adjust. It isn't medical advice.</p>
+      <p><a class="btn" href="apply.html">Turn this into a plan with me</a></p>
+      <p class="fine">Your numbers carry over to the application so you don’t have to type them again.</p>
+    </div>
+  </div>
+</section>
+
+</main>
+<footer class="site-footer">
+  <div class="foot-brand">
+    <p class="foot-name">Lavish Kavdia</p>
+    <p class="foot-sub">Natural bodybuilding coaching. Based in Bengaluru.</p>
+  </div>
+  <nav class="foot-nav" aria-label="Footer"><a href="coaching.html">Coaching</a><a href="results.html">Results</a><a href="about.html">My Story</a><a href="calculator.html">Calculator</a><a href="content.html">Content</a><a href="faq.html">FAQ</a><a href="apply.html">Apply</a></nav>
+  <nav class="foot-social" aria-label="Social"><a href="https://instagram.com/lavish_kavdia" rel="noopener">Instagram</a><a href="https://youtube.com/channel/UCZeHxCwEPBUTKvXjQstSrYg" rel="noopener">YouTube</a></nav>
+  <p class="legal">&copy; <span id="year">2026</span> Lavish Kavdia Fitness &middot; <a href="privacy.html">Privacy</a></p>
+</footer>
+<div class="mobile-bar"><a class="btn btn-block" href="apply.html">Apply for coaching</a></div>
+<script src="offer.js"></script>
+<script src="calc.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
