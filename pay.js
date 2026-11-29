@@ -5,18 +5,20 @@
   var el = function (i) { return document.getElementById(i); };
   if (!el("pay")) return;
   var q = new URLSearchParams(location.search);
-  var plan = q.get("plan"), term = q.get("term"), cid = q.get("id");
+  var item = q.get("item"), plan = q.get("plan"), term = q.get("term"), cid = q.get("id");
+  var product = item && window.ITEMS && ITEMS[item] ? ITEMS[item] : null;
+  if (product) { ["p-plan", "p-term"].forEach(function (i) { el(i).parentNode.hidden = true; }); }
   if (plan && window.PRICES && PRICES[plan]) el("p-plan").value = plan;
   if (term === "3" || term === "6") el("p-term").value = term;
   if (cid) el("p-id").value = cid.slice(0, 20);
 
   function fmt(n) { return "₹" + n.toLocaleString("en-IN"); }
   function render() {
-    var amt = PRICES[el("p-plan").value][el("p-term").value];
+    var amt = product ? product.price : PRICES[el("p-plan").value][el("p-term").value];
     el("p-amt").textContent = fmt(amt);
     if (!UPI_ID) { el("p-off").hidden = false; el("p-live").hidden = true; return; }
     var id = el("p-id").value.replace(/[^A-Za-z0-9-]/g, "");
-    var note = "LK " + el("p-plan").value + " " + el("p-term").value + "m" + (id ? " " + id : "");
+    var note = product ? "LK ebook " + item.slice(0, 20) : "LK " + el("p-plan").value + " " + el("p-term").value + "m" + (id ? " " + id : "");
     var url = "upi://pay?pa=" + UPI_ID + "&pn=" + encodeURIComponent(PAYEE) +
       "&am=" + amt + "&cu=INR&tn=" + encodeURIComponent(note);
     var qr = qrcode(0, "M"); qr.addData(url); qr.make();

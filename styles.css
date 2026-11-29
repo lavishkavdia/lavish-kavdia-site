@@ -453,3 +453,33 @@ html { scroll-behavior: auto !important; }
 .copy { font: inherit; font-weight: 600; background: transparent; color: var(--gold); border: 1px solid var(--gold); padding: .35rem .8rem; min-height: 44px; cursor: pointer; }
 @media (max-width: 760px) { .pay-grid { grid-template-columns: 1fr; gap: 1.5rem; } .price b { font-size: 1.7rem; } }
 .price .was { color: var(--muted); font-size: 1rem; text-decoration-thickness: 2px; }
+
+/* ===== v7: logo lockup, bolder buttons, calculator/pay form layout fix ===== */
+.wordmark { display: inline-flex; align-items: center; gap: .7rem; }
+.logo-mark { display: block; flex: none; width: 42px; height: 42px; }
+.wm-text { display: flex; flex-direction: column; line-height: 1; }
+.wm-text small { font-family: var(--body); font-weight: 600; font-size: .62rem; letter-spacing: .2em; color: var(--gold); margin-top: .3rem; }
+.foot-name { display: flex; align-items: center; gap: .8rem; }
+.foot-name .logo-mark { width: 44px; height: 44px; }
+@media (max-width: 480px) { .wm-text small { display: none; } .wordmark { font-size: 1.35rem; } .logo-mark { width: 36px; height: 36px; } }
+.btn { text-transform: uppercase; letter-spacing: .08em; font-weight: 800; font-size: .95rem; }
+.btn-large { font-size: 1rem; padding: 1.2rem 2.2rem; }
+.calc, .pay-form { grid-template-columns: 1fr; max-width: none; }
+.calc .btn { width: 100%; justify-self: stretch; text-align: center; box-shadow: 0 6px 0 rgba(0,0,0,.35); }
+.calc .btn:active { transform: translateY(2px); box-shadow: 0 3px 0 rgba(0,0,0,.35); }
+@media (min-width: 640px) { .calc .btn { width: auto; justify-self: start; min-width: 18rem; } }
+
+/* ===== v8: Built by Lavish brand, product lines ===== */
+.why-name { text-align: left; }
+.why-name h2 { max-width: 22ch; }
+.why-name .lede { max-width: 46rem; }
+.line-cards { list-style: none; margin: 1.5rem 0 0; padding: 0; display: grid; gap: 1rem; grid-template-columns: repeat(auto-fill, minmax(16rem, 1fr)); }
+.line { border: 1px solid var(--line); background: var(--stage); padding: 1.25rem; display: flex; flex-direction: column; gap: .5rem; }
+.line.live { border-color: var(--gold); }
+.line h3 { margin: 0; font-size: 1.6rem; }
+.line p { margin: 0; color: var(--muted); }
+.line .link, .line .btn { margin-top: auto; align-self: flex-start; }
+.tag { align-self: flex-start; display: inline-block; font-size: .72rem; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); border: 1px solid var(--line); padding: .25rem .55rem; }
+.line.live .tag { color: #0d0c0a; background: var(--gold); border-color: var(--gold); }
+@media (max-width: 1180px) { .nav { gap: 1.1rem; } .nav a { font-size: .92rem; } .wm-text small { display: none; } }
+.pay-form label[hidden] { display: none; }
