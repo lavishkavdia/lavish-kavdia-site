@@ -542,7 +542,7 @@ html { scroll-behavior: auto !important; }
     linear-gradient(to bottom, rgba(13,12,10,0) 50%, rgba(13,12,10,.55) 72%, rgba(13,12,10,.95) 90%, var(--stage) 100%),
     linear-gradient(to right, var(--stage), rgba(13,12,10,0) 12%, rgba(13,12,10,0) 88%, var(--stage));
 }
-.tf {
+.tfig {
   position: absolute; left: var(--x); top: var(--t); height: var(--h); width: auto; max-width: none;
   transform: translateX(-50%); transform-origin: 50% 100%;
   filter: drop-shadow(0 12px 24px rgba(0,0,0,.6));
@@ -550,16 +550,33 @@ html { scroll-behavior: auto !important; }
 }
 @media (max-width: 760px) {
   .team-stage { aspect-ratio: 1200 / 1000; }
-  .tf { left: var(--mx); top: var(--mt); height: var(--mh); }
-  .tf.d-only { display: none; }
+  .tfig { left: var(--mx); top: var(--mt); height: var(--mh); }
+  .tfig.d-only { display: none; }
 }
 .thumb { width: 11rem; object-position: 50% 45%; }
 @media (max-width: 760px) { .thumb { width: 7.5rem; } }
 
 @media (hover: hover) and (prefers-reduced-motion: no-preference) {
-  .tf:hover { transform: translateX(-50%) scale(1.08); z-index: 15; filter: drop-shadow(0 18px 34px rgba(0,0,0,.8)) brightness(1.08); }
-  main img:not(.tf, .logo-mark, .qr img) { transition: transform .4s cubic-bezier(.2,.7,.2,1), box-shadow .4s ease; position: relative; }
-  main img:not(.tf, .logo-mark, .qr img):hover { transform: scale(1.06); z-index: 5; box-shadow: 0 18px 40px rgba(0,0,0,.6), 0 0 0 1px rgba(227,169,43,.5); }
+  .tfig:hover { transform: translateX(-50%) scale(1.08); z-index: 15; filter: drop-shadow(0 18px 34px rgba(0,0,0,.8)) brightness(1.08); }
+  main img:not(.tfig, .logo-mark, .qr img) { transition: transform .4s cubic-bezier(.2,.7,.2,1), box-shadow .4s ease; position: relative; }
+  main img:not(.tfig, .logo-mark, .qr img):hover { transform: scale(1.06); z-index: 5; box-shadow: 0 18px 40px rgba(0,0,0,.6), 0 0 0 1px rgba(227,169,43,.5); }
 }
 .team-stage { isolation: isolate; }
 .hero-team .hero-copy { z-index: 2; }
+
+/* ===== v14: section headings that had no size, tag spacing ===== */
+.section .wrap > h2:not([class]), .why-name h2 { font-size: clamp(2rem, 4.2vw, 3.1rem); line-height: 1; margin-bottom: .9rem; }
+.wrap > .tag + h2 { margin-top: .7rem; }
+.line .tag + h3 { margin-top: .15rem; }.section-head h2 { margin-bottom: .6rem; }
+.note .link, .muted-line .link, .lede .link { display: inline; min-height: 0; }
+/* record photos: the grid column was capping the bigger thumbnails */
+.honors li { grid-template-columns: 11rem 1fr auto; }
+@media (max-width: 62rem) { .honors li { grid-template-columns: 7.5rem 1fr; } .thumb { width: 7.5rem; } }
+@media (max-width: 480px) { .honors li:first-child { padding: 1rem; } .honors h3 { font-size: 1.4rem; } }
+/* footer links in tidy columns on phones */
+@media (max-width: 52rem) { .foot-nav { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: 1rem; } }
+/* apply form: no empty spacer before Next on step 1 */
+.ob-nav > span:empty { display: none; }
+/* record rows: line every photo up with the highlighted first row */
+.honors li { padding-left: 1.5rem; padding-right: 1.5rem; }
+@media (max-width: 480px) { .honors li { padding-left: 1rem; padding-right: 1rem; } }
