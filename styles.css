@@ -483,3 +483,11 @@ html { scroll-behavior: auto !important; }
 .line.live .tag { color: #0d0c0a; background: var(--gold); border-color: var(--gold); }
 @media (max-width: 1180px) { .nav { gap: 1.1rem; } .nav a { font-size: .92rem; } .wm-text small { display: none; } }
 .pay-form label[hidden] { display: none; }
+
+/* ===== v9: hero photo collage ===== */
+.hero-collage { display: grid; grid-template-columns: 1.55fr 1fr; grid-template-rows: 1fr 1fr; gap: 8px; aspect-ratio: auto; min-height: 32rem; max-height: none; }
+.hero-collage img { width: 100%; height: 100%; min-height: 0; object-fit: cover; display: block; }
+.hero-collage .hc-main { grid-row: 1 / 3; object-position: 50% 30%; }
+.hero-collage .hc-a { object-position: 50% 22%; }
+.hero-collage .hc-b { object-position: 50% 30%; }
+@media (max-width: 760px) { .hero-collage { aspect-ratio: auto; min-height: 0; height: 22rem; max-width: none; margin: 0 10px 1.25rem; } .hero-collage .hc-main { object-position: 50% 28%; } }
