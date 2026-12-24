@@ -55,3 +55,114 @@ body.has-bar .ob-nav { bottom: 0; }
   .ob-nav .btn { flex: 0 0 auto; min-width: 12rem; }
 }
 #qs { display: grid; gap: 1.6rem; }
+
+/* ===== Food plan builder, plan view and order pages ===== */
+.plan-wrap { max-width: 52rem; }
+.plan-app[hidden], #plan-app[hidden] { display: none; }
+.plan-form { display: grid; gap: 1.25rem; }
+.plan-pick-h { font-weight: 700; font-size: 1.05rem; margin: .5rem 0 0; }
+.pk { border: 1px solid var(--line); background: var(--panel); border-radius: 8px; }
+.pk summary { display: flex; justify-content: space-between; align-items: center; gap: 1rem; padding: .9rem 1rem; font-weight: 700; min-height: 3rem; }
+.pk summary::after { display: none; }
+.pk-n { font-weight: 500; color: var(--muted); font-size: .88rem; white-space: nowrap; }
+.pk .opts { padding: 0 1rem .5rem; }
+.pk-more { background: none; border: 0; color: var(--gold); font: 600 .92rem var(--body); padding: .4rem 1rem 1rem; cursor: pointer; text-decoration: underline; text-underline-offset: 4px; min-height: 44px; }
+.chip input[type="checkbox"] + span { border-radius: 8px; }
+.plan-out { margin-top: 1.5rem; display: grid; gap: 1rem; }
+.plan-out:empty { display: none; }
+
+.pv-targets { background: var(--panel); border: 1px solid var(--line); border-top: 4px solid var(--gold); padding: 1.1rem 1.25rem; }
+.pv-kicker { font-family: var(--display); font-weight: 800; text-transform: uppercase; letter-spacing: .06em; color: var(--gold); margin: 0 0 .2rem; }
+.pv-big { font-family: var(--display); font-weight: 900; font-size: clamp(2.8rem, 12vw, 4.2rem); line-height: 1; margin: 0; color: var(--bone); }
+.pv-big small { font-size: 1.2rem; color: var(--muted); }
+.pv-macros { list-style: none; margin: .6rem 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: .4rem 1.4rem; }
+.pv-macros b { color: var(--gold); }
+.pv-macros span { color: var(--muted); font-size: .88rem; }
+.pv-notes { margin: .8rem 0 0; padding-left: 1.1rem; color: var(--muted); font-size: .88rem; }
+.pv-meal { background: var(--stage); border: 1px solid var(--line); padding: 1rem 1.1rem; }
+.pv-meal header { display: flex; flex-wrap: wrap; align-items: baseline; gap: .2rem .8rem; margin-bottom: .6rem; }
+.pv-meal h3 { font-size: 1.5rem; margin: 0; color: var(--gold); }
+.pv-when { margin: 0; font-weight: 600; }
+.pv-tgt { margin: 0 0 0 auto; color: var(--muted); font-size: .88rem; }
+.pv-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+.pv-table { width: 100%; border-collapse: collapse; font-size: .93rem; min-width: 30rem; }
+.pv-table th { text-align: left; font-family: var(--display); font-weight: 800; text-transform: uppercase; letter-spacing: .05em; font-size: .85rem; color: var(--muted); padding: .35rem .5rem; border-bottom: 1px solid var(--line); }
+.pv-table td { padding: .5rem .5rem; border-bottom: 1px solid var(--line); vertical-align: top; }
+.pv-table .r { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.pv-table td.q { font-weight: 700; white-space: nowrap; }
+.pv-table tr.sub td { font-weight: 700; color: var(--gold); border-bottom: 0; }
+.pv-add { display: block; font-style: normal; font-size: .78rem; color: var(--gold); font-weight: 600; }
+.pv-drop, .pv-fine { color: var(--muted); font-size: .85rem; margin: .6rem 0 0; }
+.pv-meal.is-locked { position: relative; }
+.pv-ghost { display: grid; gap: .5rem; margin: .3rem 0 .4rem; filter: blur(2px); opacity: .6; }
+.pv-ghost span { display: block; height: .9rem; background: var(--raised); border-radius: 3px; }
+.pv-ghost span:nth-child(2) { width: 82%; } .pv-ghost span:nth-child(3) { width: 91%; } .pv-ghost span:nth-child(4) { width: 64%; }
+.pv-lock { margin: 0; font-weight: 700; color: var(--gold); font-size: .92rem; }
+.pv-day, .pv-rules { background: var(--panel); border: 1px solid var(--line); padding: 1rem 1.1rem; }
+.pv-day h3, .pv-rules h3 { font-size: 1.5rem; margin: 0 0 .6rem; }
+.pv-rules ul { margin: 0 0 .6rem; padding-left: 1.1rem; display: grid; gap: .4rem; }
+
+.plan-buy { background: var(--panel); border: 2px solid var(--gold); padding: 1.25rem; display: grid; gap: .9rem; }
+.plan-buy h3 { font-size: 1.8rem; margin: 0; }
+.plan-buy p { margin: 0; }
+.pb-fields { display: grid; gap: .8rem; }
+@media (min-width: 40rem) { .pb-fields { grid-template-columns: 1fr 1fr; } }
+.pb-l { display: grid; gap: .35rem; font-weight: 600; }
+.pb-consent { display: flex; gap: .6rem; align-items: flex-start; font-size: .92rem; line-height: 1.45; }
+.pb-consent input { width: 1.4rem; height: 1.4rem; min-height: 0; flex: none; margin-top: .1rem; accent-color: var(--gold); }
+.plan-buy .btn { width: 100%; }
+@media (min-width: 40rem) { .plan-buy .btn { width: auto; justify-self: start; } }
+
+/* order page */
+.ord-box { background: var(--panel); border: 1px solid var(--line); padding: 1.25rem; display: grid; gap: .8rem; max-width: 40rem; }
+.ord-box h2 { font-size: 2rem; margin: 0; }
+.ord-box p { margin: 0; }
+.ord-spin { display: inline-block; width: 1.1rem; height: 1.1rem; border: 3px solid var(--line); border-top-color: var(--gold); border-radius: 50%; animation: ordspin 1s linear infinite; vertical-align: -.2rem; margin-right: .5rem; }
+@keyframes ordspin { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { .ord-spin { animation: none; } }
+.ord-actions { display: flex; flex-wrap: wrap; gap: .75rem; }
+@media print {
+  .site-header, .site-footer, .mobile-bar, .ord-actions, .skip, .offer-bar { display: none !important; }
+  body { background: #fff; color: #000; }
+  .pv-targets, .pv-meal, .pv-day, .pv-rules, .ord-box { background: #fff; border-color: #999; color: #000; }
+  .pv-big, .pv-meal h3, .pv-macros b, .pv-table tr.sub td, .pv-add { color: #000; }
+  .pv-table th, .pv-tgt, .pv-fine, .pv-drop, .pv-macros span { color: #444; }
+  .pv-table { min-width: 0; } .pv-meal { break-inside: avoid; }
+}
+
+/* ===== Ebook page ===== */
+.ebook-grid { display: grid; gap: 2rem; align-items: start; }
+@media (min-width: 52rem) { .ebook-grid { grid-template-columns: minmax(0, 20rem) minmax(0, 1fr); gap: 3rem; } }
+.ebook-cover { margin: 0; max-width: 20rem; }
+.ebook-cover img { width: 100%; height: auto; border: 1px solid var(--line); box-shadow: 0 24px 50px rgba(0, 0, 0, .5); }
+.ebook-price { font-family: var(--display); font-weight: 900; font-size: clamp(2.6rem, 9vw, 3.6rem); line-height: 1; margin: 0 0 1rem; color: var(--gold); }
+.ebook-price small { font-family: var(--body); font-size: 1rem; font-weight: 600; color: var(--muted); margin-left: .5rem; }
+.ebook-points { margin: 0 0 1.25rem; padding-left: 1.1rem; display: grid; gap: .5rem; }
+.ebook-toc { columns: 1; margin: 1rem 0 0; padding-left: 1.6rem; column-gap: 2rem; }
+@media (min-width: 40rem) { .ebook-toc { columns: 2; } }
+.ebook-toc li { margin-bottom: .45rem; break-inside: avoid; padding-left: .2rem; }
+.ebook-shots { display: grid; gap: 1rem; margin-top: 1rem; }
+@media (min-width: 52rem) { .ebook-shots { grid-template-columns: repeat(3, 1fr); align-items: start; } }
+.ebook-shots figure { margin: 0; }
+.ebook-shots img { width: 100%; height: auto; }
+.ebook-shots figcaption { color: var(--muted); font-size: .9rem; padding-top: .5rem; }
+#eb-form h2 { margin: 0; }
+
+/* plan layout fixes: let wide tables scroll inside their card instead of stretching the page */
+.plan-out, .plan-form, .plan-preview { grid-template-columns: minmax(0, 1fr); min-width: 0; }
+.plan-preview { display: grid; gap: 1rem; }
+.plan-out > *, .plan-preview > *, .plan-form > * { min-width: 0; }
+.pv-msub { display: none; }
+.pv-total { min-width: 0; }
+@media (max-width: 40rem) {
+  .pv-meal .pv-table { min-width: 0; }
+  .pv-meal .mc { display: none; }
+  .pv-msub { display: block; margin: .5rem 0 0; color: var(--gold); font-weight: 700; font-size: .88rem; }
+  .pv-meal header { display: grid; gap: .1rem; }
+  .pv-tgt { margin-left: 0; }
+  .pv-table td.q { white-space: normal; }
+}
+@media print { .pv-msub { display: none; } .pv-meal .mc { display: table-cell; } .pv-meal .pv-table { min-width: 0; } }
+/* the site-wide form rule makes every <form> two columns; the buy boxes are one */
+.plan-buy { grid-template-columns: minmax(0, 1fr); max-width: none; }
+.ebook-buy .pb-fields { grid-template-columns: minmax(0, 1fr); }

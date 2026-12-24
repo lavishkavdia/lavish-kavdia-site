@@ -14,5 +14,6 @@
     set('r-p',Math.round(w*1.6)+' to '+Math.round(w*2.2)+' g');
     var res=document.getElementById('c-res'); res.hidden=false; res.scrollIntoView({block:'start'});
     try{localStorage.setItem('lk_calc',JSON.stringify({sex:sex,age:age,height:h,weight:w,act:act}));}catch(x){}
+    document.dispatchEvent(new CustomEvent('lk:calc',{detail:{sex:sex,age:age,height:h,weight:w,act:act}}));
   });
 })();
